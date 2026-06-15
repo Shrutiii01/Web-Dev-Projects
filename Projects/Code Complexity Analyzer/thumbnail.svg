@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="gauge-grad-svg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="33%" stop-color="#f59e0b"/>
+      <stop offset="66%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="bar1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="bar3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="bar4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+
+  <!-- Grid pattern -->
+  <g opacity="0.03">
+    <line x1="0" y1="100" x2="1280" y2="100" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="200" x2="1280" y2="200" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="300" x2="1280" y2="300" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="400" x2="1280" y2="400" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="500" x2="1280" y2="500" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="600" x2="1280" y2="600" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="700" x2="1280" y2="700" stroke="#fff" stroke-width="0.5"/>
+  </g>
+
+  <!-- Title Section -->
+  <text x="60" y="60" font-family="ui-monospace, monospace" font-size="22" font-weight="800" fill="#f8fafc" letter-spacing="1.5">
+    CODE COMPLEXITY ANALYZER
+  </text>
+  <text x="60" y="82" font-family="ui-monospace, monospace" font-size="12" fill="#64748b" letter-spacing="0.5">
+    Static Analysis &amp; Maintainability Intelligence Platform
+  </text>
+
+  <!-- Left Panel (Editor mockup) -->
+  <rect x="60" y="105" width="440" height="555" rx="10" fill="#111827" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+
+  <!-- Editor header -->
+  <rect x="60" y="105" width="440" height="40" rx="10" fill="#1f2937"/>
+  <rect x="60" y="125" width="440" height="20" fill="#1f2937"/>
+  <circle cx="80" cy="125" r="5" fill="#ef4444"/>
+  <circle cx="96" cy="125" r="5" fill="#f59e0b"/>
+  <circle cx="112" cy="125" r="5" fill="#22c55e"/>
+  <text x="340" y="130" font-family="ui-monospace, monospace" font-size="10" fill="#64748b" text-anchor="middle">Code Input</text>
+
+  <!-- Editor lines -->
+  <g font-family="ui-monospace, monospace" font-size="10">
+    <text x="80" y="170" fill="#475569" font-size="9">1</text>
+    <text x="95" y="170" fill="#cbd5e1">function calculateInvoice(</text>
+    <text x="80" y="188" fill="#475569" font-size="9">2</text>
+    <text x="95" y="188" fill="#cbd5e1">  items, customerType, code</text>
+    <text x="80" y="206" fill="#475569" font-size="9">3</text>
+    <text x="95" y="206" fill="#cbd5e1">) {</text>
+    <text x="80" y="224" fill="#475569" font-size="9">4</text>
+    <text x="95" y="224" fill="#64748b">  let total = 0;</text>
+    <text x="80" y="242" fill="#475569" font-size="9">5</text>
+    <text x="95" y="242" fill="#64748b">  </text>
+    <text x="80" y="260" fill="#475569" font-size="9">6</text>
+    <text x="95" y="260" fill="#cbd5e1">  for</text>
+    <text x="118" y="260" fill="#93c5fd"> (let i = 0; ...)</text>
+    <text x="80" y="278" fill="#475569" font-size="9">7</text>
+    <text x="95" y="278" fill="#cbd5e1">    if</text>
+    <text x="118" y="278" fill="#93c5fd"> (item.category)</text>
+    <text x="80" y="296" fill="#475569" font-size="9">8</text>
+    <text x="95" y="296" fill="#cbd5e1">    </text>
+    <text x="119" y="296" fill="#fca5a5">itemPrice *= 1.15;</text>
+    <text x="80" y="314" fill="#475569" font-size="9">9</text>
+    <text x="95" y="314" fill="#cbd5e1">    }</text>
+    <text x="80" y="332" fill="#475569" font-size="9">10</text>
+    <text x="95" y="332" fill="#cbd5e1">    else if</text>
+    <text x="151" y="332" fill="#93c5fd"> (...)</text>
+    <text x="80" y="350" fill="#475569" font-size="9">11</text>
+    <text x="95" y="350" fill="#cbd5e1">    </text>
+    <text x="119" y="350" fill="#fca5a5">return total &gt; 0 ? total : 0;</text>
+
+    <!-- Heatmap indicators -->
+    <rect x="76" y="254" width="4" height="14" rx="1" fill="#22c55e" opacity="0.6"/>
+    <rect x="76" y="272" width="4" height="14" rx="1" fill="#eab308" opacity="0.7"/>
+    <rect x="76" y="290" width="4" height="14" rx="1" fill="#f97316" opacity="0.8"/>
+    <rect x="76" y="326" width="4" height="14" rx="1" fill="#dc2626" opacity="0.9"/>
+    <rect x="76" y="344" width="4" height="14" rx="1" fill="#dc2626" opacity="0.9"/>
+  </g>
+
+  <!-- Bar chart (right side) -->
+  <rect x="540" y="105" width="680" height="250" rx="10" fill="#111827" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+
+  <text x="560" y="132" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#f8fafc">Complexity Overview</text>
+
+  <!-- Bar chart bars -->
+  <g transform="translate(560, 145)">
+    <text x="0" y="170" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">0</text>
+    <text x="0" y="130" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">5</text>
+    <text x="0" y="90" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">10</text>
+    <text x="0" y="50" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">15</text>
+    <text x="0" y="10" font-family="ui-monospace, monospace" font-size="11" fill="#64748b">20</text>
+
+    <line x1="28" y1="15" x2="620" y2="15" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <line x1="28" y1="55" x2="620" y2="55" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <line x1="28" y1="95" x2="620" y2="95" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <line x1="28" y1="135" x2="620" y2="135" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <line x1="28" y1="172" x2="620" y2="172" stroke="#334155" stroke-width="0.5"/>
+
+    <!-- Bars -->
+    <rect x="50" y="80" width="36" height="92" rx="3" fill="url(#bar1)"/>
+    <text x="68" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">calcInv</text>
+
+    <rect x="110" y="130" width="36" height="42" rx="3" fill="url(#bar2)"/>
+    <text x="128" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">validate</text>
+
+    <rect x="170" y="50" width="36" height="122" rx="3" fill="url(#bar3)"/>
+    <text x="188" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">processO</text>
+
+    <rect x="230" y="145" width="36" height="27" rx="3" fill="url(#bar1)"/>
+    <text x="248" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">getItem</text>
+
+    <rect x="290" y="110" width="36" height="62" rx="3" fill="url(#bar4)"/>
+    <text x="308" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">applyDi</text>
+
+    <rect x="350" y="95" width="36" height="77" rx="3" fill="url(#bar3)"/>
+    <text x="368" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">calcTax</text>
+
+    <rect x="410" y="135" width="36" height="37" rx="3" fill="url(#bar2)"/>
+    <text x="428" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">ship</text>
+
+    <rect x="470" y="155" width="36" height="17" rx="3" fill="url(#bar1)"/>
+    <text x="488" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#64748b" text-anchor="middle">format</text>
+  </g>
+
+  <!-- Score Cards Row -->
+  <!-- Card 1: Cyclomatic Complexity -->
+  <rect x="540" y="370" width="155" height="90" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="555" y="395" font-family="ui-monospace, monospace" font-size="9" fill="#64748b">CYCLOMATIC</text>
+  <text x="555" y="408" font-family="ui-monospace, monospace" font-size="9" fill="#64748b">COMPLEXITY</text>
+  <text x="555" y="440" font-family="ui-monospace, monospace" font-size="32" font-weight="700" fill="#f97316">18</text>
+
+  <!-- Card 2: Maintainability -->
+  <rect x="708" y="370" width="155" height="90" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="723" y="395" font-family="ui-monospace, monospace" font-size="9" fill="#64748b">MAINTAINABILITY</text>
+  <text x="723" y="408" font-family="ui-monospace, monospace" font-size="9" fill="#64748b">SCORE</text>
+  <text x="723" y="440" font-family="ui-monospace, monospace" font-size="32" font-weight="700" fill="#eab308">62</text>
+
+  <!-- Card 3: Risk Level -->
+  <rect x="876" y="370" width="155" height="90" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="891" y="395" font-family="ui-monospace, monospace" font-size="9" fill="#64748b">RISK LEVEL</text>
+  <text x="891" y="440" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#dc2626">HIGH</text>
+
+  <!-- Card 4: Tech Debt -->
+  <rect x="1044" y="370" width="176" height="90" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="1059" y="395" font-family="ui-monospace, monospace" font-size="9" fill="#64748b">TECHNICAL DEBT</text>
+  <text x="1059" y="440" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#eab308">MODERATE</text>
+
+  <!-- Gauge (bottom left) -->
+  <rect x="540" y="475" width="340" height="185" rx="10" fill="#111827" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+  <text x="560" y="500" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#f8fafc">Maintainability Index</text>
+
+  <svg x="600" y="505" width="220" height="130">
+    <path d="M 30 110 A 80 80 0 1 1 190 110" fill="none" stroke="#1f2937" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 30 110 A 80 80 0 1 1 190 110" fill="none" stroke="url(#gauge-grad-svg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="90"/>
+    <text x="110" y="85" text-anchor="middle" font-family="ui-monospace, monospace" font-size="32" font-weight="700" fill="#f8fafc">62</text>
+    <text x="110" y="105" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#64748b">/ 100</text>
+  </svg>
+  <text x="710" y="650" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#eab308" text-anchor="middle">Moderate</text>
+
+  <!-- Insights (bottom right) -->
+  <rect x="895" y="475" width="325" height="185" rx="10" fill="#111827" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+  <text x="915" y="500" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#f8fafc">Code Quality Insights</text>
+
+  <g font-family="ui-monospace, monospace" font-size="10.5">
+    <!-- Warning -->
+    <rect x="915" y="515" width="285" height="28" rx="4" fill="#1f2937"/>
+    <rect x="915" y="515" width="3" height="28" rx="2" fill="#f59e0b"/>
+    <text x="928" y="533" fill="#f59e0b">⚠</text>
+    <text x="946" y="533" fill="#cbd5e1">Excessive branching in processOrder</text>
+
+    <!-- Danger -->
+    <rect x="915" y="548" width="285" height="28" rx="4" fill="#1f2937"/>
+    <rect x="915" y="548" width="3" height="28" rx="2" fill="#ef4444"/>
+    <text x="928" y="566" fill="#ef4444">⚠</text>
+    <text x="946" y="566" fill="#cbd5e1">High complexity: consider refactoring</text>
+
+    <!-- Suggestion -->
+    <rect x="915" y="581" width="285" height="28" rx="4" fill="#1f2937"/>
+    <rect x="915" y="581" width="3" height="28" rx="2" fill="#38bdf8"/>
+    <text x="928" y="599" fill="#38bdf8">i</text>
+    <text x="946" y="599" fill="#cbd5e1">Extract nested logic into smaller functions</text>
+
+    <!-- Positive -->
+    <rect x="915" y="614" width="285" height="28" rx="4" fill="#1f2937"/>
+    <rect x="915" y="614" width="3" height="28" rx="2" fill="#22c55e"/>
+    <text x="928" y="632" fill="#22c55e">✓</text>
+    <text x="946" y="632" fill="#cbd5e1">Well-structured error handling detected</text>
+  </g>
+
+  <!-- Decorative accent line -->
+  <rect x="0" y="718" width="1280" height="2" fill="url(#accent-grad)" opacity="0.4"/>
+</svg>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Complexity Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container" role="application" aria-label="Code Complexity Analyzer">
+    <aside class="left-panel" role="region" aria-label="Code Input Workspace">
+      <div class="panel-header">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="brand-text">
+            <h1>CODE COMPLEXITY ANALYZER</h1>
+            <p class="brand-subtitle">Static Analysis &amp; Maintainability Intelligence Platform</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <div class="editor-toolbar">
+          <div class="language-selector">
+            <label for="language-select" class="toolbar-label">Language</label>
+            <select id="language-select" class="lang-select" aria-label="Select programming language">
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="c">C</option>
+              <option value="cpp">C++</option>
+              <option value="csharp">C#</option>
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+            </select>
+          </div>
+          <div class="editor-stats" id="editor-stats" aria-live="polite">
+            <span id="line-count">0 lines</span>
+            <span class="stat-separator">|</span>
+            <span id="char-count">0 chars</span>
+          </div>
+        </div>
+
+        <div class="editor-wrapper">
+          <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+          <textarea id="code-input" class="code-input"
+            placeholder="Paste your source code here for complexity analysis..."
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            aria-label="Source code editor"
+            aria-describedby="editor-stats"
+            tabindex="0"></textarea>
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Analysis controls">
+        <button id="btn-analyze" class="btn btn-primary" tabindex="0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Analyze Complexity
+        </button>
+        <button id="btn-sample" class="btn btn-secondary" tabindex="0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          Load Sample
+        </button>
+        <button id="btn-clear" class="btn btn-secondary" tabindex="0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Clear
+        </button>
+        <button id="btn-export" class="btn btn-secondary" tabindex="0" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Report
+        </button>
+      </div>
+
+      <div class="quick-metrics" role="region" aria-label="Quick code metrics">
+        <div class="qm-item">
+          <span class="qm-label">Lines</span>
+          <span class="qm-value" id="qm-lines">0</span>
+        </div>
+        <div class="qm-item">
+          <span class="qm-label">Functions</span>
+          <span class="qm-value" id="qm-functions">0</span>
+        </div>
+        <div class="qm-item">
+          <span class="qm-label">Branches</span>
+          <span class="qm-value" id="qm-branches">0</span>
+        </div>
+        <div class="qm-item">
+          <span class="qm-label">Loops</span>
+          <span class="qm-value" id="qm-loops">0</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="right-panel" role="region" aria-label="Analysis Dashboard">
+      <div class="analysis-header">
+        <div class="analysis-info">
+          <span class="analysis-badge" id="analysis-language">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span id="analysis-lang-label">JavaScript</span>
+          </span>
+          <span class="analysis-status" id="analysis-status" data-status="idle">
+            <span class="status-dot"></span>
+            <span id="analysis-status-label">Awaiting Analysis</span>
+          </span>
+        </div>
+        <span class="analysis-timestamp" id="analysis-timestamp" aria-label="Last scan time">--</span>
+      </div>
+
+      <div class="score-cards" role="region" aria-label="Quality score overview">
+        <article class="score-card" id="score-card-complexity">
+          <div class="sc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="sc-content">
+            <span class="sc-label">Cyclomatic Complexity</span>
+            <span class="sc-value" id="sc-complexity">--</span>
+            <span class="sc-category" id="sc-complexity-cat">Not Analyzed</span>
+          </div>
+        </article>
+        <article class="score-card" id="score-card-maintain">
+          <div class="sc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="sc-content">
+            <span class="sc-label">Maintainability</span>
+            <span class="sc-value" id="sc-maintainability">--</span>
+            <span class="sc-category" id="sc-maintainability-cat">Not Analyzed</span>
+          </div>
+        </article>
+        <article class="score-card" id="score-card-risk">
+          <div class="sc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="sc-content">
+            <span class="sc-label">Risk Level</span>
+            <span class="sc-value sc-risk" id="sc-risk">--</span>
+            <span class="sc-category" id="sc-risk-desc">Not Analyzed</span>
+          </div>
+        </article>
+        <article class="score-card" id="score-card-techdebt">
+          <div class="sc-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="sc-content">
+            <span class="sc-label">Technical Debt</span>
+            <span class="sc-value" id="sc-techdebt">--</span>
+            <span class="sc-category" id="sc-techdebt-desc">Not Analyzed</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="dashboard-row">
+        <section class="gauge-section" role="region" aria-label="Maintainability gauge">
+          <h3 class="section-title">Maintainability Index</h3>
+          <div class="gauge-container" id="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 200 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="gauge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#dc2626"/>
+                  <stop offset="33%" stop-color="#f59e0b"/>
+                  <stop offset="66%" stop-color="#84cc16"/>
+                  <stop offset="100%" stop-color="#22c55e"/>
+                </linearGradient>
+              </defs>
+              <path class="gauge-bg" d="M 20 100 A 80 80 0 1 1 180 100" fill="none" stroke="#1f2937" stroke-width="14" stroke-linecap="round"/>
+              <path class="gauge-fill" id="gauge-fill" d="M 20 100 A 80 80 0 1 1 180 100" fill="none" stroke="url(#gauge-grad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+              <text class="gauge-value" id="gauge-value" x="100" y="80" text-anchor="middle" font-size="36" font-weight="700" fill="#f8fafc">--</text>
+              <text class="gauge-unit" x="100" y="100" text-anchor="middle" font-size="12" fill="#64748b">/ 100</text>
+            </svg>
+            <div class="gauge-labels">
+              <span class="gauge-label poor">Poor</span>
+              <span class="gauge-label moderate">Moderate</span>
+              <span class="gauge-label good">Good</span>
+              <span class="gauge-label excellent">Excellent</span>
+            </div>
+          </div>
+          <span class="gauge-rating" id="gauge-rating">Not Analyzed</span>
+        </section>
+
+        <section class="heatmap-section" role="region" aria-label="Complexity heatmap">
+          <div class="heatmap-header">
+            <h3 class="section-title">Complexity Heatmap</h3>
+            <div class="heatmap-legend" role="img" aria-label="Complexity legend: green low, yellow moderate, orange high, red extreme">
+              <span class="legend-item"><span class="legend-swatch swatch-low"></span>Low</span>
+              <span class="legend-item"><span class="legend-swatch swatch-moderate"></span>Moderate</span>
+              <span class="legend-item"><span class="legend-swatch swatch-high"></span>High</span>
+              <span class="legend-item"><span class="legend-swatch swatch-extreme"></span>Extreme</span>
+            </div>
+          </div>
+          <div class="heatmap-container" id="heatmap-container">
+            <div class="heatmap-empty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+              <p>Run analysis to view complexity heatmap</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="functions-section" role="region" aria-label="Function complexity ranking">
+        <h3 class="section-title">Function Complexity Ranking</h3>
+        <div class="table-wrapper" id="function-table-wrapper">
+          <div class="table-empty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5" aria-hidden="true"><path d="M16 18l2-2-2-2M8 6l-2 2 2 2"/><path d="M12 2h4a2 2 0 012 2v16a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2h4z"/></svg>
+            <p>No functions analyzed yet</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="insights-section" role="region" aria-label="Code quality insights">
+        <h3 class="section-title">Code Quality Insights</h3>
+        <div class="insights-container" id="insights-container">
+          <div class="insights-empty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <p>Run analysis to generate insights</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

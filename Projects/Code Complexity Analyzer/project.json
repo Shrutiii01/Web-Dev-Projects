@@ -1,0 +1,17 @@
+{
+  "title": "Code Complexity Analyzer",
+  "description": "An interactive static code analysis platform that calculates cyclomatic complexity, generates maintainability scores, visualizes complexity hotspots through heatmaps, and provides actionable code quality insights.",
+  "entry": "index.html",
+  "tags": [
+    "html",
+    "css",
+    "javascript",
+    "developer-tools",
+    "static-analysis",
+    "code-quality"
+  ],
+  "author": {
+    "name": "Shruti Narsulwar",
+    "github": "Shrutiii01"
+  }
+}
